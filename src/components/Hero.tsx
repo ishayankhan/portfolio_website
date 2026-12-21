@@ -5,7 +5,18 @@ import { site, specs } from '../content'
 import { LiquidGlass } from './LiquidGlass'
 import { Spark } from './Mark'
 
+const HeroCharacter = lazy(() => import('../three/HeroCharacter'))
 const HeroShader = lazy(() => import('../three/HeroShader'))
+
+/**
+ * Three hero portraits live side by side. The default is the smooth 3D character; add
+ * ?hero=beads to the address for the character built from beads, or ?hero=photo for the photo in beads.
+ */
+type HeroMode = '3d' | 'beads' | 'photo'
+const heroMode = (): HeroMode => {
+  const q = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('hero')
+  return q === 'beads' || q === 'photo' ? q : '3d'
+}
 
 function LiveClock() {
   const [now, setNow] = useState(() => new Date())
@@ -53,6 +64,7 @@ function Specs({ className = '' }: { className?: string }) {
 export function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null)
   const [inView, setInView] = useState(true)
+  const [mode] = useState(heroMode)
 
   useEffect(() => {
     const el = root.current
@@ -90,8 +102,9 @@ export function Hero({ ready }: { ready: boolean }) {
   useGSAP(
     () => {
       if (!ready) return
-      gsap
-        .timeline({ defaults: { ease: 'expo.out' } })
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+      if (mode !== 'photo') tl.from('.hero-figure', { yPercent: mode === 'beads' ? 12 : 55, opacity: 0, duration: 1.5 }, 0.45)
+      tl
         .fromTo('.hero-arch-clip', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 28px 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 28px 28px)', duration: 1.6 }, 0.1)
         .from('.hero-arch-clip > div', { scale: 1.35, duration: 2 }, 0.1)
         .from('.hero-line > span', { yPercent: 115, duration: 1.3, stagger: 0.1 }, 0.35)
@@ -124,9 +137,9 @@ export function Hero({ ready }: { ready: boolean }) {
 
         {/* mid row */}
         <p className="hero-in hero-fade label absolute left-4 top-[32svh] z-20 md:left-8">(Hello)</p>
-        <div className="hero-in hero-fade absolute right-4 top-[30svh] z-20 flex max-w-[11.5rem] items-start gap-3 md:right-8 md:max-w-[15rem]">
+        <div className="hero-in hero-fade absolute right-4 top-[15.5svh] z-20 flex max-w-[11.5rem] items-start gap-3 md:right-8 md:top-[30svh] md:max-w-[15rem]">
           <Spark className="mt-1 h-5 w-5 shrink-0 animate-[spin_9s_linear_infinite] text-lime" />
-          <p className="text-[0.95rem] leading-snug md:text-[1.05rem]">
+          <p className="text-[0.95rem] leading-snug max-md:[text-shadow:0_0_14px_#0a0b08,0_0_5px_#0a0b08] md:text-[1.05rem]">
             I design and build websites people <em className="accent text-[1.15em]">remember</em>, in code, in Webflow, and lately side by side with Claude.
           </p>
         </div>
@@ -134,15 +147,45 @@ export function Hero({ ready }: { ready: boolean }) {
         {/* arch */}
         <div className="absolute inset-0 z-10 grid place-items-center">
           <div className="hero-arch relative h-[68svh] w-[min(62vw,44svh)] md:w-[min(32vw,46svh)]">
-            <div className="hero-arch-clip absolute inset-0 overflow-hidden rounded-t-full rounded-b-[28px] bg-moss">
-              <div className="absolute inset-0">
-                <Suspense fallback={null}>
-                  <HeroShader active={inView} />
-                </Suspense>
+            {mode === 'photo' ? (
+              <div
+                className="hero-arch-clip absolute inset-0 overflow-hidden rounded-t-full rounded-b-[28px] bg-moss"
+                role="img"
+                aria-label={`Portrait of ${site.name}`}
+              >
+                <div className="absolute inset-0">
+                  <Suspense fallback={null}>
+                    <HeroShader active={inView} go={ready} />
+                  </Suspense>
+                </div>
               </div>
-            </div>
-            <div className="hero-chip absolute -left-6 top-[60%] md:-right-12 md:left-auto md:top-[22%]">
-              <LiquidGlass radius={999} strength={40} edge={12} className="flex items-center gap-2.5 px-4 py-2.5">
+            ) : (
+              <>
+                <div className="hero-arch-clip absolute inset-0 overflow-hidden rounded-t-full rounded-b-[28px] bg-moss" aria-hidden="true">
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        'radial-gradient(62% 36% at 50% 40%, rgba(198,255,61,0.34), rgba(198,255,61,0.08) 60%, transparent 78%), linear-gradient(180deg, #1a270b 0%, #0d1406 100%)',
+                    }}
+                  />
+                </div>
+                {/* the character stands in front of the arch and is wider than it: only its base is cut */}
+                <div className="pointer-events-none absolute -inset-x-[60%] -top-[40%] bottom-0 overflow-hidden">
+                  <div
+                    className="hero-figure absolute bottom-0 left-1/2 aspect-[2/3] h-[64.3%] -translate-x-1/2 md:h-[87.1%]"
+                    role="img"
+                    aria-label={`Illustrated character of ${site.name}, shrugging`}
+                  >
+                    <Suspense fallback={null}>
+                      <HeroCharacter active={inView} go={ready} beads={mode === 'beads'} />
+                    </Suspense>
+                  </div>
+                </div>
+              </>
+            )}
+            <div className="hero-chip absolute -left-12 -top-[5.8svh] md:left-[calc(100%-1.25rem)] md:top-[22%]">
+              <LiquidGlass radius={999} strength={18} edge={12} className="flex items-center gap-2.5 px-4 py-2.5">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inset-0 animate-ping rounded-full bg-lime/70" />
                   <span className="relative h-2 w-2 rounded-full bg-lime" />

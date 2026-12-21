@@ -4,6 +4,7 @@ import { initScroll } from './lib/scroll'
 import { Preloader } from './components/Preloader'
 import { Cursor } from './components/Cursor'
 import { Dock } from './components/Dock'
+import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Manifesto } from './components/Manifesto'
 import { Services } from './components/Services'
@@ -25,6 +26,7 @@ export default function App() {
     <>
       <Preloader onDone={() => setReady(true)} />
       <Cursor />
+      <Header ready={ready} />
       <Dock />
       <main>
         <Hero ready={ready} />

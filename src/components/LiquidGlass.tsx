@@ -34,9 +34,11 @@ type Props = {
   strength?: number
   /** width of the refracting rim in px */
   edge?: number
+  /** how much what is behind is softened, in px */
+  blur?: number
 }
 
-export function LiquidGlass({ children, className = '', style, radius = 20, strength = 46, edge = 14 }: Props) {
+export function LiquidGlass({ children, className = '', style, radius = 20, strength = 46, edge = 14, blur = 1.2 }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const id = 'lg' + useId().replace(/[^a-zA-Z0-9]/g, '')
   const [size, setSize] = useState({ w: 0, h: 0 })
@@ -57,7 +59,7 @@ export function LiquidGlass({ children, className = '', style, radius = 20, stre
   const r = Math.min(radius, w / 2, h / 2)
   const e = Math.min(edge, w / 3, h / 3)
   const live = isChromium && w > 0 && h > 0
-  const filter = `url(#${id}) blur(1.2px) saturate(1.7) brightness(1.1)`
+  const filter = `url(#${id}) blur(${blur}px) saturate(1.7) brightness(1.1)`
 
   return (
     <div

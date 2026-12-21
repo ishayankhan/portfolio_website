@@ -71,15 +71,9 @@ export function Footer() {
             'radial-gradient(90% 70% at 50% 112%, #86c400 0%, #3d5d05 28%, #172007 55%, #0d0f0a 80%), #0d0f0a',
         }}
       >
-        <div className="relative z-20 flex items-start justify-between p-5 md:p-8">
-          <span className="ft-in text-sm font-medium uppercase tracking-tight">
-            {site.name}
-            <sup className="text-lime">®</sup>
-          </span>
+        {/* the name and folio mark live in the fixed header now */}
+        <div className="relative z-20 flex justify-center p-5 md:p-8">
           <span className="ft-in label text-bone/60">(07) Contact</span>
-          <span className="ft-in text-sm font-medium uppercase tracking-tight">
-            Folio <span className="accent !text-bone">’{site.year.slice(2)}</span>
-          </span>
         </div>
 
         {/* 3D mark */}

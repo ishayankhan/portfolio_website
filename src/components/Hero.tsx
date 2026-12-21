@@ -118,18 +118,6 @@ export function Hero({ ready }: { ready: boolean }) {
   return (
     <section id="intro" ref={root} className="relative md:h-[230svh]">
       <div className="relative h-[100svh] overflow-clip md:sticky md:top-0">
-        {/* top bar */}
-        <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between p-4 md:p-8">
-          <a href="#intro" className="hero-in hero-fade text-sm font-medium uppercase tracking-tight">
-            {site.name}
-            <sup className="text-lime">®</sup>
-          </a>
-          <span className="hero-in hero-fade label hidden text-bone/50 md:block">{site.role}</span>
-          <span className="hero-in hero-fade text-sm font-medium uppercase tracking-tight">
-            Folio <span className="accent !text-bone">’{site.year.slice(2)}</span>
-          </span>
-        </header>
-
         {/* hairline */}
         <div className="hero-rule absolute inset-x-4 top-1/2 z-0 origin-right md:inset-x-8">
           <div className="hero-rule-in h-px origin-left bg-bone/20" />

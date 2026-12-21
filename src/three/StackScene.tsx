@@ -279,7 +279,7 @@ function useLogo(name: string) {
   useEffect(() => {
     let alive = true
     let made: LogoPart[] = []
-    fetch(`/logos/${logoSlug(name)}.svg`)
+    fetch(`${import.meta.env.BASE_URL}logos/${logoSlug(name)}.svg`)
       .then((r) => (r.ok && (r.headers.get('content-type') ?? '').includes('svg') ? r.text() : null))
       .then((text) => {
         if (!text || !alive) return

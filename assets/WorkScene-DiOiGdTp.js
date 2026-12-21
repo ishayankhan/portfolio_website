@@ -1,4 +1,4 @@
-import{Z as e,a as t,it as n,pt as r,s as i,t as a,z as o}from"./react-three-fiber.esm-CDyJQS3A.js";import{n as s,o as c,t as l,u}from"./index-Bb23PPax.js";import{i as d,n as f,r as p,t as m}from"./warmup-6RXqEOYb.js";var h=u(c(),1),g=l(),_=6,v=4.6,y=2.6,b=v/_/2,x=.9066666666666666,S=30,C=`
+import{Z as e,a as t,it as n,pt as r,s as i,t as a,z as o}from"./react-three-fiber.esm-D02MYMtR.js";import{n as s,o as c,t as l,u}from"./index-CcdgBl1P.js";import{i as d,n as f,r as p,t as m}from"./warmup-BjO9mbsK.js";var h=u(c(),1),g=l(),_=6,v=4.6,y=2.6,b=v/_/2,x=.9066666666666666,S=30,C=`
 varying vec2 vUv;
 void main() {
   vUv = uv;
